@@ -1,0 +1,9 @@
+{
+  "target": "demo-target.local",
+  "subdomains": [
+    "www",
+    "api",
+    "admin"
+  ],
+  "recon_notes": "Synthetic TryHackMe-style output"
+}
