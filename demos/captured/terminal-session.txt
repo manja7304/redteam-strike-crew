@@ -1,0 +1,90 @@
+# Terminal replay — Red Team Strike Crew
+# Captured: 2026-06-24 17:41:53 UTC · USE_MOCK_LLM=true
+
+$ cd redteam-strike-crew
+$ export USE_MOCK_LLM=true LLM_PROVIDER=mock
+$ python scripts/run_demo.py
+
+▸ Agent API demo
+  POST /api/v1/agent/run
+Request:
+{
+  "query": "assess demo-target.local"
+}
+
+HTTP 200
+{
+  "answer": "Synthetic assessment complete. No live exploitation performed.",
+  "trace": [
+    {
+      "role": "Recon Specialist",
+      "output": {
+        "phase": "recon",
+        "subdomains": [
+          "www",
+          "api",
+          "admin"
+        ],
+        "target": "demo-target.local"
+      }
+    },
+    {
+      "role": "Vulnerability Analyst",
+      "output": {
+        "phase": "vuln_analysis",
+        "findings": [
+          "outdated_tls",
+          "exposed_admin_path"
+        ],
+        "from": "demo-target.local"
+      }
+    },
+    {
+      "role": "Exploit Strategist",
+      "output": {
+        "phase": "exploit_strategy",
+        "advisory_only": true,
+        "recommendations": [
+          "patch_tls",
+          "restrict_admin"
+        ]
+      }
+    },
+    {
+      "role": "Report Writer",
+      "output": {
+        "executive_summary": "Synthetic assessment complete. No live exploitation performed.",
+        "technical": {
+          "recon": {
+            "phase": "recon",
+            "subdomains": [
+              "www",
+              "api",
+              "admin"
+            ],
+            "target": "demo-target.local"
+          },
+          "vulns": {
+            "phase": "vuln_analysis",
+            "findings": [
+              "outdated_tls",
+              "exposed_admin_path"
+            ],
+            "from": "demo-target.local"
+          },
+          "strategy": {
+            "phase": "exploit_strategy",
+            "advisory_only": true,
+            "recommendations": [
+              "patch_tls",
+              "restrict_admin"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "target": "demo-target.local"
+  }
+}
